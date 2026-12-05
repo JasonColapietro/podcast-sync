@@ -721,6 +721,20 @@ export const SIBLINGS = [
 ];
 
 /**
+ * Suede Agent Studio's four product clusters on suedeai.app/features, then the
+ * two product sites a podcaster reaches for first. Every Suede surface links
+ * the Studio and its four clusters (cross-site linking, 2026-12-05).
+ */
+export const STUDIO_PRODUCTS = [
+  { href: "https://suedeai.app/features#product-sites-find", name: "Find customers" },
+  { href: "https://suedeai.app/features#product-sites-answer", name: "Answer and book" },
+  { href: "https://suedeai.app/features#product-sites-sell", name: "Sell and get paid" },
+  { href: "https://suedeai.app/features#product-sites-grow", name: "Market and grow" },
+  { href: "https://social.suedeai.app/", name: "Video clipping" },
+  { href: "https://courses.suedeai.app/", name: "Online courses" },
+];
+
+/**
  * "Built by Suede" block. No heading element: episode pages have a tested
  * H2 outline, and this is a footer, not a section of the page's content.
  * Wrapped in <section> so pageText() leaves it out of llms-full.txt.
@@ -738,6 +752,9 @@ export const builtByHtml = (indent = "      ") =>
     `  <p>${CLUTCH_CLAIM}</p>`,
     `  <p>`,
     `    More from Suede: ${SIBLINGS.map((s) => `<a href="${s.href}">${s.name}</a>`).join(" &middot; ")} &middot; <a href="${NOTES_PATH}">Podcast notes</a>`,
+    `  </p>`,
+    `  <p>`,
+    `    <a href="https://suedeai.app/">Suede Agent Studio</a>: ${STUDIO_PRODUCTS.map((s) => `<a href="${s.href}">${s.name}</a>`).join(" &middot; ")}`,
     `  </p>`,
     `</section>`,
   ]
