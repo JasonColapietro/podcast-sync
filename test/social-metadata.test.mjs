@@ -34,10 +34,15 @@ test("generated episode pages match the feed episode set", () => {
   assert.equal(pages.length, episodes.length, "expected one generated page per feed episode");
 });
 
-test("the podcast root advertises the Suede favicon set", () => {
-  const html = readFileSync(join(root, "public", "index.html"), "utf8");
-  for (const link of FAVICON_LINKS) assert.ok(html.includes(link), `missing ${link}`);
-});
+for (const page of ["index.html", "about.html", "contact.html", "ai-instructions.html"]) {
+  test(`${page}: the podcast page advertises the Suede favicon set`, () => {
+    const html = readFileSync(join(root, "public", page), "utf8");
+    const head = html.split("</head>")[0];
+    for (const link of FAVICON_LINKS) {
+      assert.ok(head.includes(link), `missing ${link}`);
+    }
+  });
+}
 
 for (const page of pages) {
   test(`${page}: Twitter metadata mirrors the Open Graph card`, () => {
