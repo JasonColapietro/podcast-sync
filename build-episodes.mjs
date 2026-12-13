@@ -693,6 +693,7 @@ const STYLE = `      :root { color-scheme: dark; --bg:#09090b; --panel:#151517; 
       .meta { color:var(--muted); font-size:14px; margin:0 0 28px; }
       .credit { margin:0 0 28px; padding:12px 14px; border:1px solid var(--line);
         border-radius:8px; background:var(--panel); font-size:15px; }
+      .notes { overflow-wrap:anywhere; }
       .notes p { margin:0 0 14px; }
       .notes ul { margin:0 0 14px; padding-left:22px; }
       .notes li, ol.chapters li, ul.related-list li, ul.products li { margin:6px 0; }
@@ -1311,6 +1312,7 @@ ${jsonLd}
     </script>`;
 
 const NOTE_STYLE = `      .lede { color:var(--muted); font-size:17px; margin:0 0 32px; }
+      .article { overflow-wrap:anywhere; }
       .article p, .article li { font-size:17px; }
       .article p { margin:0 0 16px; }
       .article ul { margin:0 0 16px; padding-left:22px; }
