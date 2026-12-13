@@ -29,6 +29,28 @@ test("every note is a page, and every page under /notes is a note or the index",
   }
 });
 
+test("notes and author boxes cite the company evidence page and its published sections", () => {
+  const evidence = "https://suedeai.ai/seo/evidence";
+  const targets = new Set();
+  for (const file of readdirSync(join(pub, "notes"))) {
+    const html = read(join("notes", file));
+    const author = html.match(/<aside class="author-box"[\s\S]*?<\/aside>/)?.[0];
+    assert.ok(author?.includes('href="' + evidence + '"'), file);
+    for (const [, href] of html.matchAll(/href="([^"]+)"/g)) {
+      assert.ok(!href.startsWith("https://seo.suedeai.ai/evidence"), file);
+      if (href.startsWith(evidence + "#")) targets.add(href.split("#")[1]);
+    }
+  }
+  assert.deepEqual([...targets].sort(), ["claude-for-startups", "google-cloud", "google-web-guide", "training-credentials"]);
+});
+
+const READINESS_ARTICLE = "https://suedeai.agency/field-notes/what-an-ai-readiness-score-measures";
+
+test("the repurposing note cites the agency field note on readiness scores", () => {
+  assert.equal(SATELLITE_ARTICLES.readinessScore, READINESS_ARTICLE);
+  assert.ok(read("notes/repurpose-one-episode-five-search-assets.html").includes('href="' + READINESS_ARTICLE + '"'));
+});
+
 test("note titles and descriptions fit search result limits", () => {
   for (const p of [NOTES_INDEX, ...NOTES]) {
     assert.ok(p.title.length >= 50 && p.title.length <= 60, `title is ${p.title.length} chars: ${p.title}`);
@@ -68,7 +90,9 @@ for (const n of NOTES) {
 // publish date everywhere it appears.
 const CLUTCH_TEXT =
   "Suede ranks among Clutch's Top 30 AI Consultants in Florida and Top 50 AI Consultants nationwide (November 2026).";
-const SATELLITE_HOSTS = /^https:\/\/(signal|docs|optimize|agentix|scan|dna|cosmos|fretpulse)\.suedeai\.ai\/|^https:\/\/(guitar\.services|guitarchords\.info|guitarhub\.org)\//;
+const SATELLITE_HOSTS = /^https:\/\/(signal|docs|agentix|scan|dna|cosmos|fretpulse)\.suedeai\.ai\/|^https:\/\/(guitar\.services|guitarchords\.info|guitarhub\.org)\//;
+const isSatelliteArticle = (href) =>
+  href === READINESS_ARTICLE || (SATELLITE_HOSTS.test(href) && /\/(notes|articles)\/[a-z0-9-]+$/.test(href));
 const depthNotes = NOTES.filter((n) => notePublished(n) !== NOTES_DATE);
 
 test("the depth round added its two notes", () => {
@@ -76,7 +100,7 @@ test("the depth round added its two notes", () => {
     depthNotes.map((n) => n.slug),
     ["chapters-transcripts-show-notes-checklist", "repurpose-one-episode-five-search-assets"],
   );
-  for (const url of Object.values(SATELLITE_ARTICLES)) assert.match(url, SATELLITE_HOSTS);
+  for (const url of Object.values(SATELLITE_ARTICLES)) assert.ok(isSatelliteArticle(url), url);
 });
 
 for (const n of depthNotes) {
@@ -90,7 +114,7 @@ for (const n of depthNotes) {
     const deepLinks = new Set(
       [...articleHtml.matchAll(/href="([^"]+)"/g)]
         .map((m) => m[1])
-        .filter((h) => SATELLITE_HOSTS.test(h) && /\/(notes|articles)\/[a-z0-9-]+$/.test(h)),
+        .filter(isSatelliteArticle),
     );
     assert.ok(deepLinks.size >= 2, `only ${deepLinks.size} deep links to satellite articles`);
     for (const h of deepLinks) assert.ok(Object.values(SATELLITE_ARTICLES).includes(h), `${h} is not a vetted satellite article`);

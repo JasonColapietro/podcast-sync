@@ -8,7 +8,7 @@
  * public/notes/<slug>.html and the index to public/notes/index.html, adds them
  * to the sitemap and llms-full.txt, and keywords.mjs maps their keywords.
  *
- * Claims are limited to the verified list behind https://seo.suedeai.ai/evidence
+ * Claims are limited to the verified list behind https://suedeai.ai/seo/evidence
  * and to facts about this repository that the code shows. Every accomplishment
  * carries its proof link inline. Never add an award, client, number or rating
  * that is not on that page; if unsure, leave it out.
@@ -42,6 +42,8 @@ export const NOTE_PLACES = [
   { name: "Palm Beach County, Florida", wikipedia: "https://en.wikipedia.org/wiki/Palm_Beach_County,_Florida" },
 ];
 
+export const EVIDENCE_URL = "https://suedeai.ai/seo/evidence";
+
 const PROOF = {
   prs: "https://github.com/search?q=is%3Apr+author%3AJasonColapietro+is%3Amerged+-user%3AJasonColapietro+-user%3ASuede-AI&type=pullrequests",
   apps: "https://apps.apple.com/us/developer/jason-colapietro/id1895958699",
@@ -50,11 +52,11 @@ const PROOF = {
   clutchFlorida: "https://clutch.co/consulting/ai/florida",
   clutchUs: "https://clutch.co/us/consulting/ai",
   recognition: "https://suedeai.agency/company/recognition",
-  claude: "https://seo.suedeai.ai/evidence#claude-for-startups",
-  gcp: "https://seo.suedeai.ai/evidence#google-cloud",
-  training: "https://seo.suedeai.ai/evidence#training-credentials",
-  webGuide: "https://seo.suedeai.ai/evidence#google-web-guide",
-  evidence: "https://seo.suedeai.ai/evidence",
+  claude: EVIDENCE_URL + "#claude-for-startups",
+  gcp: EVIDENCE_URL + "#google-cloud",
+  training: EVIDENCE_URL + "#training-credentials",
+  webGuide: EVIDENCE_URL + "#google-web-guide",
+  evidence: EVIDENCE_URL,
   press: "https://suedeai.ai/press",
   techbullionApps: "https://techbullion.com/jason-colapietros-suede-labs-ai-launches-ios-apps/",
   techbullionAvax: "https://techbullion.com/suede-labs-advances-in-the-avalanche-build-games-with-massive-infrastructure-play/",
@@ -66,14 +68,14 @@ const PROOF = {
 
 /**
  * Articles on other Suede satellites that the round-four notes cite in-body.
- * Each URL was live in its site's sitemap on 2026-11-15; test/notes.test.mjs
- * requires at least two of them in every note dated after the first set.
+ * The readiness article moved to the agency field notes. test/notes.test.mjs
+ * requires at least two vetted articles in every note dated after the first set.
  */
 export const SATELLITE_ARTICLES = {
   citablePassages: "https://signal.suedeai.ai/articles/citable-passages",
   jsonLd: "https://signal.suedeai.ai/articles/json-ld-for-ai-visibility",
   quotableDocs: "https://docs.suedeai.ai/notes/ai-quotable-developer-docs",
-  readinessScore: "https://optimize.suedeai.ai/notes/what-an-ai-readiness-score-measures",
+  readinessScore: "https://suedeai.agency/field-notes/what-an-ai-readiness-score-measures",
 };
 
 /**
@@ -716,7 +718,7 @@ export const NOTES = [
 export const SIBLINGS = [
   { href: "https://signal.suedeai.ai/", name: "Suede Signal" },
   { href: "https://agentix.suedeai.ai/", name: "Agentix agent grader" },
-  { href: "https://optimize.suedeai.ai/", name: "Suede Scan AI readiness check" },
+  { href: "https://suedeai.agency/audit", name: "Free GEO audit" },
   { href: "https://docs.suedeai.ai/", name: "Suede developer docs" },
 ];
 

@@ -37,7 +37,7 @@ import {
   keywordContent,
   topicPath,
 } from "./keywords.mjs";
-import { BUILT_BY_STYLE, NOTES, NOTES_INDEX, NOTES_MODIFIED, NOTES_PATH, NOTE_PLACES, builtByHtml, notePath, notePublished } from "./notes.mjs";
+import { BUILT_BY_STYLE, EVIDENCE_URL, NOTES, NOTES_INDEX, NOTES_MODIFIED, NOTES_PATH, NOTE_PLACES, builtByHtml, notePath, notePublished } from "./notes.mjs";
 import { productByKey } from "./suede-sites.mjs";
 import { hubEpisodes, productsFor, proseLine, relatedEpisodes, topicQuotes, topicsFor } from "./topics.mjs";
 
@@ -1337,7 +1337,7 @@ const authorBox = `      <aside class="author-box" aria-label="About the author"
           <strong>Jason Colapietro</strong>, Founder and CEO, Suede, West Palm Beach, Florida.
           <a href="https://suedeai.ai/founder">Founder page</a> &middot;
           <a href="https://jasoncolapietro.com/">jasoncolapietro.com</a> &middot;
-          <a href="https://seo.suedeai.ai/evidence">Proof of every claim</a>
+          <a href="${EVIDENCE_URL}">Proof of every claim</a>
         </p>
       </aside>`;
 
