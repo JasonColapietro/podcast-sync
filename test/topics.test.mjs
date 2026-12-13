@@ -8,7 +8,7 @@ import { fileURLToPath } from "url";
 
 import { cleanText, hubSummary, parseEpisodes, videoId } from "../build-episodes.mjs";
 import { MIN_HUB_EPISODES, TOPIC_HUBS, topicPath } from "../keywords.mjs";
-import { NOTES, NOTES_PATH, notePath } from "../notes.mjs";
+import { NOTES, NOTES_PATH, builtByHtml, notePath } from "../notes.mjs";
 import { LEGAL_EFFECT_CLAIM, PRODUCTS } from "../suede-sites.mjs";
 import { hubEpisodes, productsFor, proseLine, relatedEpisodes, topicsFor } from "../topics.mjs";
 
@@ -44,6 +44,24 @@ const PAGES = [
   ...TOPIC_HUBS.map((h) => [join("topics", `${h.slug}.html`), `${SITE}${topicPath(h.slug)}`]),
   ...episodes.map((e) => [join("episodes", `${e.slug}.html`), e.url]),
 ];
+
+test("podcast navigation links directly to the free audit, notes index and video clipping product", () => {
+  assert.equal(NOTES_PATH, "/notes");
+  const expected = builtByHtml().trim().replace(/\s+/g, " ");
+  assert.match(expected, /href="https:\/\/suedeai\.agency\/audit">Free GEO audit<\/a>/);
+  assert.match(expected, /href="\/notes">Podcast notes<\/a>/);
+  assert.match(expected, /href="https:\/\/social\.suedeai\.app\/">Video clipping<\/a>/);
+  assert.doesNotMatch(expected, /optimize\.suedeai\.ai|social\.suedeai\.ai/);
+  for (const [rel] of PAGES) {
+    if (rel === "ai-instructions.html") continue;
+    const footer = read(rel).match(/<section class="built-by"[\s\S]*?<\/section>/)?.[0];
+    assert.equal(footer?.replace(/\s+/g, " "), expected, rel + " differs from the shared footer");
+  }
+});
+
+test("the guitar forum has its own public product link", () => {
+  assert.equal(PRODUCTS.find((p) => p.key === "social").href, "https://suede.social");
+});
 
 test("no topic page ships without its hub, and no hub is too thin to be a page", () => {
   const files = readdirSync(join(PUBLIC, "topics")).sort();

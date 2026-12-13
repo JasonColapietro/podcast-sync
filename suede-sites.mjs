@@ -10,8 +10,9 @@
  *
  * `title` is the site's live <title> (`name` is its product part, used as the
  * link text) and `description` is its live meta description, verbatim, as
- * fetched on 2026-10-11: each answered HTTP 200, with `index, follow` robots
- * meta, no X-Robots-Tag header, and a canonical equal to `href`. Re-read the
+ * fetched on 2026-10-11 (Social rechecked 2026-12-13). Each answered HTTP 200
+ * with `index, follow` robots meta, no X-Robots-Tag header, and a canonical
+ * equal to `href`. Re-read the
  * live page before changing one, and keep prices and counts out, since they
  * live on the target site and drift.
  */
@@ -30,9 +31,9 @@ export const PRODUCTS = [
     key: "social",
     name: "Suede Social",
     title: "Guitar Forum: Gear, Pedalboards & Tone | Suede Social",
-    href: "https://social.suedeai.ai",
+    href: "https://suede.social",
     description:
-      "Ask guitar gear questions, discuss pedalboards and amps, troubleshoot your signal chain, and share your rig on the Suede Social guitar forum.",
+      "Guitar gear forum with no ads and no affiliate links. Argue pedals, amps and tone, check reviews against what owners say, and find your next pedal.",
     // "Suede Social — gear forums reborn with shareable rig DNA" (episode 33).
     match: /\bSuede Social\b/,
   },
