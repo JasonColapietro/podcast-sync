@@ -1,6 +1,16 @@
 {
   "ignoreCommand": "[ \"$VERCEL_ENV\" != \"production\" ] && exit 0 || exit 1",
   "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/agents.md",
+      "destination": "/llms.txt"
+    },
+    {
+      "source": "/AGENTS.md",
+      "destination": "/llms.txt"
+    }
+  ],
   "headers": [
     {
       "source": "/feed.xml",
@@ -21,6 +31,19 @@
         {
           "key": "Content-Type",
           "value": "text/plain; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/(agents|AGENTS).md",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/markdown; charset=utf-8"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
         }
       ]
     },
