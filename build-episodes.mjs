@@ -1549,7 +1549,7 @@ export const llmsFull = (episodes, hubs, groups) => {
     "",
     `- Show: ${SHOW}`,
     "- Host: Jason Colapietro (also known as Johnny Suede), founder of Suede: https://suedeai.ai/founder",
-    "- Publisher: Suede: https://suedeai.ai. Suede was formerly known as Suede AI and Suede Labs.",
+    "- Publisher: Suede: https://suedeai.ai. Suede is also known as Suede AI and Suede Labs.",
     `- Site: ${SITE}/`,
     `- RSS feed: ${SITE}/feed.xml`,
     "- Apple Podcasts: https://podcasts.apple.com/us/podcast/ai-suede-build-create-ship/id6787263913",

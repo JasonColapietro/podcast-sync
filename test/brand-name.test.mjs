@@ -14,7 +14,7 @@ import test from "node:test";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const pub = join(root, "public");
-const ALIAS_LINE = "Suede was formerly known as Suede AI and Suede Labs.";
+const ALIAS_LINE = "Suede is also known as Suede AI and Suede Labs.";
 const ALLOWED = [
   // Business Insider headline, quoted verbatim.
   "Opens Suede Labs AI's",
