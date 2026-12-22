@@ -2,8 +2,11 @@
 // "Suede Labs" are current names, never "formerly" (owner, 2026-12-21). They
 // appear in Suede's own copy on this site only as the Organization's schema
 // `alternateName` (exactly ["Suede AI", "Suede Labs"]), the one name line per
-// discovery file, and the verbatim third-party text listed below. "Suede AI
-// SEO" is never used: the search practice is "Suede SEO". Episode titles and show
+// discovery file, the verbatim third-party text listed below, and (rule 2,
+// owner, 2026-12-21) "Suede AI" in one of two exact forms: the label form
+// "Suede (Suede AI)" or the sentence form "Suede (also known as Suede AI)".
+// The label form is used in the home page title and the "Built by" footer.
+// "Suede AI SEO" is never used: the search practice is "Suede SEO". Episode titles and show
 // notes are the published episode record and stay as published, so the pages
 // built from them (episodes/, topics/, appearances/, llms-full.txt and the feed's
 // items) are not scanned, and episode titles are lifted out of the pages that
@@ -13,10 +16,14 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
+import { builtByHtml } from "../notes.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const pub = join(root, "public");
 const ALIAS_LINE = "Suede is also known as Suede AI and Suede Labs.";
+// Rule 2: the only two ways Suede's own copy may say "Suede AI" outside the
+// name line and alternateName.
+const FORMS = ["Suede (Suede AI)", "Suede (also known as Suede AI)"];
 const ALLOWED = [
   // Business Insider headline, quoted verbatim.
   "Opens Suede Labs AI's",
@@ -39,7 +46,7 @@ test("Suede's own copy calls the company Suede, never Suede AI or Suede Labs", (
   const check = (name, source) => {
     assert.ok(source.split(ALIAS_LINE).length <= 2, `${name} repeats the alias line`);
     let text = source.replace(/"alternateName":\s*\[[^\]]*\]/g, (m) => m.replace(/[^\n]/g, " "));
-    for (const literal of [ALIAS_LINE, ...ALLOWED, ...titles.flatMap(variants)]) {
+    for (const literal of [ALIAS_LINE, ...FORMS, ...ALLOWED, ...titles.flatMap(variants)]) {
       text = text.split(literal).join(" ".repeat(literal.length));
     }
     text.split("\n").forEach((line, i) => {
@@ -49,6 +56,16 @@ test("Suede's own copy calls the company Suede, never Suede AI or Suede Labs", (
   for (const file of files) check(`public/${file}`, readFileSync(join(pub, file), "utf8"));
   check("public/feed.xml (channel)", channel);
   assert.deepEqual(hits, [], `Write "Suede" instead:\n${hits.join("\n")}`);
+});
+
+test('the home title and the "Built by" footer name the company as Suede (Suede AI)', () => {
+  const home = readFileSync(join(pub, "index.html"), "utf8");
+  const title = home.match(/<title>([\s\S]*?)<\/title>/)?.[1] ?? "";
+  assert.ok(title.includes("Suede (Suede AI)"), `home title: ${title}`);
+  assert.ok(title.length <= 65, `home title is ${title.length} chars`);
+  const footer = builtByHtml().match(/<p class="built-by-title">([\s\S]*?)<\/p>/)?.[1] ?? "";
+  assert.ok(FORMS.some((form) => footer.includes(form)), `footer credit: ${footer}`);
+  assert.ok(home.includes(footer), "public/index.html carries the current footer credit");
 });
 
 test("the company's alternateName is exactly Suede AI and Suede Labs", () => {
