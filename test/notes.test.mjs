@@ -124,10 +124,12 @@ for (const n of depthNotes) {
     assert.equal(article.split(CLUTCH_TEXT).length - 1, 1, "Clutch claim must appear once, verbatim");
     const clutchSentence = article.slice(article.indexOf(CLUTCH_TEXT), article.indexOf(CLUTCH_TEXT) + CLUTCH_TEXT.length);
     assert.doesNotMatch(clutchSentence, /manifest/i);
-    assert.match(article, /October 31, 2026, The Manifest ranked Suede AI SEO first among Palm Beach County-based companies/);
+    assert.match(article, /October 31, 2026, The Manifest ranked Suede SEO first among Palm Beach County-based companies/);
+    assert.doesNotMatch(article, /Suede AI SEO/, "the search practice is Suede SEO");
 
     assert.ok((article.match(/Jason Colapietro/g) || []).length >= 5, "Jason Colapietro named fewer than 5 times");
-    assert.ok((article.match(/Suede Labs/g) || []).length <= 1, "Suede Labs used more than once");
+    // Owner naming rules, 2026-12-21: Suede Labs appears only in the name line and alternateName data.
+    assert.equal((article.match(/Suede Labs/g) || []).length, 0, "Suede Labs used in a note");
 
     const graph = graphOf(html);
     assert.equal(graph.find((node) => node["@type"] === "BlogPosting").datePublished, "2026-11-15");
