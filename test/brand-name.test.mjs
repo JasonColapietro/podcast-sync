@@ -1,7 +1,9 @@
 // The company is "Suede" (owner direction, 2026-11-21). "Suede AI" and
-// "Suede Labs" appear in Suede's own copy on this site only as the
-// Organization's schema `alternateName`, the one alias line per discovery file,
-// and the verbatim or historical text listed below. Episode titles and show
+// "Suede Labs" are current names, never "formerly" (owner, 2026-12-21). They
+// appear in Suede's own copy on this site only as the Organization's schema
+// `alternateName` (exactly ["Suede AI", "Suede Labs"]), the one name line per
+// discovery file, and the verbatim third-party text listed below. "Suede AI
+// SEO" is never used: the search practice is "Suede SEO". Episode titles and show
 // notes are the published episode record and stay as published, so the pages
 // built from them (episodes/, topics/, appearances/, llms-full.txt and the feed's
 // items) are not scanned, and episode titles are lifted out of the pages that
@@ -18,13 +20,8 @@ const ALIAS_LINE = "Suede is also known as Suede AI and Suede Labs.";
 const ALLOWED = [
   // Business Insider headline, quoted verbatim.
   "Opens Suede Labs AI's",
-  // The Manifest's listing name.
-  "Suede AI SEO first",
   // A search query as typed.
   "Suede labs ai review",
-  // Historical statements about the earlier names.
-  "changed from Suede Labs to Suede AI",
-  "The Suede Labs name still turns up",
 ];
 
 const feed = readFileSync(join(pub, "feed.xml"), "utf8");
@@ -52,4 +49,41 @@ test("Suede's own copy calls the company Suede, never Suede AI or Suede Labs", (
   for (const file of files) check(`public/${file}`, readFileSync(join(pub, file), "utf8"));
   check("public/feed.xml (channel)", channel);
   assert.deepEqual(hits, [], `Write "Suede" instead:\n${hits.join("\n")}`);
+});
+
+test("the company's alternateName is exactly Suede AI and Suede Labs", () => {
+  for (const file of ["index.html", "about.html", "contact.html"]) {
+    const html = readFileSync(join(pub, file), "utf8");
+    const lists = [...html.matchAll(/"alternateName":\s*(\[[^\]]*\])/g)]
+      .map((m) => JSON.parse(m[1]))
+      .filter((names) => names.some((name) => /^Suede\b/.test(name)));
+    assert.deepEqual(lists, [["Suede AI", "Suede Labs"]], `public/${file}`);
+  }
+});
+
+test("each discovery file carries the name line exactly once", () => {
+  for (const file of ["llms.txt", "llms-full.txt", "ai-instructions.html"]) {
+    const text = readFileSync(join(pub, file), "utf8");
+    assert.equal(text.split(ALIAS_LINE).length - 1, 1, `public/${file}`);
+  }
+});
+
+test('no page calls Suede AI or Suede Labs a former name, or uses "Suede AI SEO"', () => {
+  // Match the keyword, then inspect a short window around it, so no
+  // whole-file regex backtracks across long lines.
+  const keyword = /formerly|former names?|previously|once known as/gi;
+  const walk = (dir) =>
+    readdirSync(dir, { withFileTypes: true }).flatMap((d) =>
+      d.isDirectory() ? walk(join(dir, d.name)) : /\.(html|txt|xml|json)$/.test(d.name) ? [join(dir, d.name)] : [],
+    );
+  const hits = [];
+  for (const path of walk(pub)) {
+    const text = readFileSync(path, "utf8");
+    if (/suede\s+ai\s+seo/i.test(text)) hits.push(`${path}: Suede AI SEO`);
+    for (const m of text.matchAll(keyword)) {
+      const window = text.slice(Math.max(0, m.index - 160), m.index + m[0].length + 160);
+      if (/\bsuede\s+(?:ai|labs)\b/i.test(window)) hits.push(`${path}: ${window}`);
+    }
+  }
+  assert.deepEqual(hits, []);
 });

@@ -122,9 +122,9 @@ export const NOTES = [
         exists.
       </p>
       <p>
-        Generated pages also make renames safe. When the company name changed from Suede Labs to Suede AI, episode
-        titles changed with it, but the old URLs were pinned so inbound links kept resolving. A hand-built site
-        would have broken them silently.
+        Generated pages also make renames safe. When episode titles switched from one of the company's names to
+        another, the old URLs were pinned so inbound links kept resolving. A hand-built site would have broken them
+        silently.
       </p>
       <h2>Step two: write summaries from the episode's own words</h2>
       <p>
@@ -191,7 +191,7 @@ export const NOTES = [
       </p>
       <p>
         On October 31, 2026, <a href="${PROOF.manifest}">The Manifest's Florida AI Deployment directory</a> listed
-        Suede AI SEO first among Palm Beach County-based companies and in the top 25 statewide
+        Suede SEO first among Palm Beach County-based companies and in the top 25 statewide
         (<a href="${PROOF.recognition}">recognition details</a>). ${CLUTCH_CLAIM} Suede is also a member of
         <a href="${PROOF.claude}">Claude for Startups, Anthropic's startup program</a>.
       </p>
@@ -300,14 +300,14 @@ export const NOTES = [
         Microsoft Learn training achievements, all shown in
         <a href="${PROOF.training}">the training credentials gallery</a>. Suede is a member of
         <a href="${PROOF.gcp}">Google Cloud Partner Advantage</a> through JC Investment Group LLC, and on October 31,
-        2026, <a href="${PROOF.manifest}">The Manifest</a> ranked Suede AI SEO first among Palm Beach County-based
+        2026, <a href="${PROOF.manifest}">The Manifest</a> ranked Suede SEO first among Palm Beach County-based
         companies in its Florida AI Deployment directory and in the top 25 statewide
         (<a href="${PROOF.recognition}">details</a>). ${CLUTCH_CLAIM}
       </p>
       <p>
         We publish about Jupiter and the county too: <a href="https://jupitersocialfl.com/">Jupiter Social</a>, a local
         magazine published with Suede, is where the Suede team puts local stories into practice.
-        The Suede Labs name still turns up in older interviews on this feed, from before the company became Suede.
+        Older interviews on this feed use the company's other names.
       </p>
       <h2>Next step</h2>
       <p>
@@ -380,7 +380,7 @@ export const NOTES = [
         </li>
         <li><a href="${PROOF.apps}">Nine iOS apps</a> shipped under his own Apple developer account.</li>
         <li>
-          On October 31, 2026, <a href="${PROOF.manifest}">The Manifest</a> ranked Suede AI SEO first among Palm Beach
+          On October 31, 2026, <a href="${PROOF.manifest}">The Manifest</a> ranked Suede SEO first among Palm Beach
           County-based companies in its Florida AI Deployment directory, and in the top 25 statewide
           (<a href="${PROOF.recognition}">recognition page</a>).
         </li>
@@ -576,7 +576,7 @@ export const NOTES = [
         certification among 21 earned course credentials (<a href="${PROOF.training}">gallery</a>).
       </p>
       <p>
-        On October 31, 2026, <a href="${PROOF.manifest}">The Manifest</a> ranked Suede AI SEO first among Palm Beach
+        On October 31, 2026, <a href="${PROOF.manifest}">The Manifest</a> ranked Suede SEO first among Palm Beach
         County-based companies in its Florida AI Deployment directory and in the top 25 statewide
         (<a href="${PROOF.recognition}">recognition details</a>). Separately, ${CLUTCH_CLAIM} The Suede team keeps a
         receipt for each of these on <a href="${PROOF.evidence}">the evidence page</a>.
@@ -700,7 +700,7 @@ export const NOTES = [
       </p>
       <p>
         ${CLUTCH_CLAIM} In a different directory, on October 31, 2026,
-        <a href="${PROOF.manifest}">The Manifest</a> ranked Suede AI SEO first among Palm Beach County-based companies
+        <a href="${PROOF.manifest}">The Manifest</a> ranked Suede SEO first among Palm Beach County-based companies
         in its Florida AI Deployment directory and in the top 25 statewide (<a href="${PROOF.recognition}">details</a>).
       </p>
       <h2>Next step</h2>
