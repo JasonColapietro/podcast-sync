@@ -53,24 +53,26 @@ export function cleanText(text) {
   return String(text).replace(/\uFFFC/g, '').trim()
 }
 
-// Episode titles and show notes are the published episode record. Upstream
-// YouTube copy says "Suede Labs AI" (and episode titles say "Suede Labs"); the
-// feed has rendered those episodes as "Suede AI" since that rename, and they
-// stay as published. The company is now "Suede" (owner direction, 2026-11-21):
-// that applies to the show's own channel copy (SHOW above) and the site, not
-// to episode text. Episode page slugs are pinned in build-episodes.mjs.
+// Episode titles and show notes are the published episode record, rendered
+// from the upstream YouTube copy. That copy says "Suede Labs AI", "Suede Labs"
+// and "Suede AI"; the feed renders every one as "Suede" (owner naming rules,
+// 2026-12-21: the company is Suede, Suede Labs appears only in the name line
+// and alternateName, and Suede AI only in the two rule 2 forms, which the
+// site's title and footer carry), in any letter case. Possessives follow
+// ("Suede's"). The $SUEDE token ticker ("$SUEDE AI") is a product name and
+// keeps its spelling (rule 8). Episode
+// page slugs are pinned in build-episodes.mjs, so retitling never moves a URL.
 export function renameBrand(text) {
-  return String(text).replace(/Suede Labs AI\b/g, 'Suede AI')
+  return String(text).replace(/(?<!\$)\bSuede (?:Labs AI|Labs|AI)\b/gi, 'Suede')
 }
 
 export function fixTitle(text) {
-  return renameBrand(cleanText(text)).replace(/\bSuede Labs\b/g, 'Suede AI')
+  return renameBrand(cleanText(text))
 }
 
 export function fixDescription(text) {
   if (!text) return text
-  return renameBrand(cleanText(text))
-    .replace(/🔗 Suede Labs → \[add link\]/g, '🔗 Suede Labs → https://suedeai.ai')
+  return renameBrand(cleanText(text).replace(/🔗 Suede Labs → \[add link\]/g, '🔗 Suede Labs → https://suedeai.ai'))
     .replace(/🐦 Johnny Suede → \[add link\]/g, '🐦 Johnny Suede → https://x.com/johnnysuede')
     .replace(/🐦 @aisuede → \[add link\]/g, '🐦 @aisuede → https://x.com/aisuede')
     .replace(/\[([^\]]+)\]\(\1\)/g, '$1')
