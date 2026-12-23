@@ -351,9 +351,10 @@ const renderNotes = (text) => {
 };
 
 /**
- * Episode URLs are permanent. These titles said "Suede Labs" when their pages
- * went live; the feed now renders them as "Suede AI", but the URL stays put so
- * inbound links, the sitemap history and appearances.mjs keys keep resolving.
+ * Episode URLs are permanent. These titles said "Suede Labs" or "Suede AI"
+ * when their pages went live; the feed now renders them as "Suede", but the URL
+ * stays put so inbound links, the sitemap history and appearances.mjs keys keep
+ * resolving.
  */
 export const PINNED_SLUGS = {
   "aisuede-W1LxsxwGHK4": "how-music-ip-becomes-a-real-world-asset-on-base-suede-labs-avax-chainlin",
@@ -372,6 +373,8 @@ export const PINNED_SLUGS = {
   "aisuede-yS81oANTwf0": "digifinex-suede-labs-ep-15-where-ai-and-music-are-headed",
   "aisuede-wzdMA1mTtQI": "binance-suede-labs-ai-music-web3-creativity-full-ama",
   "aisuede-FYWTqMPyvb0": "binance-livestream-ama-suede-labs-founder-on-music-ip",
+  "aisuede-b_yfSaJ634M": "we-need-to-have-a-pre-dubai-suede-ai-conversation-4k",
+  "aisuede-gwvLQRYCVcg": "unleashing-creativity-how-suede-ai-s-feedback-loops-are-changing-the-gam",
 };
 
 /** Stable, readable slug. Falls back to the guid so a page always has a home. */

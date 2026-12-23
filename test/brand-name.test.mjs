@@ -6,17 +6,17 @@
 // owner, 2026-12-21) "Suede AI" in one of two exact forms: the label form
 // "Suede (Suede AI)" or the sentence form "Suede (also known as Suede AI)".
 // The label form is used in the home page title and the "Built by" footer.
-// "Suede AI SEO" is never used: the search practice is "Suede SEO". Episode titles and show
-// notes are the published episode record and stay as published, so the pages
-// built from them (episodes/, topics/, appearances/, llms-full.txt and the feed's
-// items) are not scanned, and episode titles are lifted out of the pages that
-// list them.
+// "Suede AI SEO" is never used: the search practice is "Suede SEO". Episode
+// titles and show notes say "Suede" too: fixTitle/fixDescription in
+// feed-template.mjs render the upstream "Suede Labs AI", "Suede Labs" and
+// "Suede AI" as "Suede", so every page built from them is scanned as well.
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 import { builtByHtml } from "../notes.mjs";
+import { fixDescription, fixTitle } from "../feed-template.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const pub = join(root, "public");
@@ -29,24 +29,35 @@ const ALLOWED = [
   "Opens Suede Labs AI's",
   // A search query as typed.
   "Suede labs ai review",
+  // The $SUEDE token ticker as episode titles style it: a product name (rule 8).
+  "$SUEDE AI",
 ];
-
-const feed = readFileSync(join(pub, "feed.xml"), "utf8");
-const channel = feed.split("<item>")[0];
-const titles = [...feed.matchAll(/<title><!\[CDATA\[(.*?)\]\]><\/title>/g)].map((m) => m[1]);
-const variants = (t) => [t, t.replace(/&/g, "&amp;"), t.replace(/&/g, "&amp;").replace(/'/g, "&#39;"), t.replace(/'/g, "’")];
 
 const files = [
-  ...["index.html", "about.html", "contact.html", "404.html", "ai-instructions.html", "llms.txt"],
-  ...readdirSync(join(pub, "notes")).map((f) => `notes/${f}`),
+  ...["index.html", "about.html", "contact.html", "404.html", "ai-instructions.html", "llms.txt", "llms-full.txt", "feed.xml"],
+  ...["notes", "episodes", "topics", "appearances"].flatMap((dir) => readdirSync(join(pub, dir)).map((f) => `${dir}/${f}`)),
 ];
+
+test("episode titles and show notes render every company name as Suede", () => {
+  for (const [raw, want] of [
+    ["Binance AMA: Suede Labs on the Music IP Stack", "Binance AMA: Suede on the Music IP Stack"],
+    ["AJ Writes Crypto and Suede Labs AI", "AJ Writes Crypto and Suede"],
+    ["How Suede AI\u2019s Feedback Loops", "How Suede\u2019s Feedback Loops"],
+    ["Suede ai", "Suede"],
+    ["$SUEDE AI Interview", "$SUEDE AI Interview"],
+  ]) assert.equal(fixTitle(raw), want);
+  assert.equal(
+    fixDescription("Jason Colapietro (Suede Labs) on what Suede Labs AI ships.\n🔗 Suede Labs → [add link]"),
+    "Jason Colapietro (Suede) on what Suede ships.\n🔗 Suede → https://suedeai.ai",
+  );
+});
 
 test("Suede's own copy calls the company Suede, never Suede AI or Suede Labs", () => {
   const hits = [];
   const check = (name, source) => {
     assert.ok(source.split(ALIAS_LINE).length <= 2, `${name} repeats the alias line`);
     let text = source.replace(/"alternateName":\s*\[[^\]]*\]/g, (m) => m.replace(/[^\n]/g, " "));
-    for (const literal of [ALIAS_LINE, ...FORMS, ...ALLOWED, ...titles.flatMap(variants)]) {
+    for (const literal of [ALIAS_LINE, ...FORMS, ...ALLOWED]) {
       text = text.split(literal).join(" ".repeat(literal.length));
     }
     text.split("\n").forEach((line, i) => {
@@ -54,7 +65,6 @@ test("Suede's own copy calls the company Suede, never Suede AI or Suede Labs", (
     });
   };
   for (const file of files) check(`public/${file}`, readFileSync(join(pub, file), "utf8"));
-  check("public/feed.xml (channel)", channel);
   assert.deepEqual(hits, [], `Write "Suede" instead:\n${hits.join("\n")}`);
 });
 
